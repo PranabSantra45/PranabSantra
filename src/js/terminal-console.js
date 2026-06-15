@@ -51,10 +51,10 @@ export function initInteractiveTerminal() {
                 break;
 
             case 'about':
-                appendOutput('NODE REPORT // PRANAB KR SANTRA', 'system-alert');
+                appendOutput('NODE REPORT // PRANAB SANTRA', 'system-alert');
                 appendOutput('Status: B.E. Computer Science & Engineering Undergraduate (2024-2028)');
                 appendOutput('Institution: Sathyabama Institute of Science and Technology, Chennai');
-                appendOutput('Academic Rating: CGPA 8.82 / 10');
+                appendOutput('Academic Rating: CGPA 9.05 / 10');
                 appendOutput('Domain Focus: Machine Learning, Quantum Computing, Telemetry Simulation');
                 appendOutput('Affiliations: Digital Strategy Lead at DHI-e Foundation');
                 break;
