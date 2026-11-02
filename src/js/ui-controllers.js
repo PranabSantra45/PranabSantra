@@ -36,7 +36,13 @@ export function initTypingEffect() {
     const typingElement = document.getElementById('typing-text');
     if (!typingElement) return;
 
-    const roles = ["Student Researcher", "AI/ML Enthusiast", "Quantum Computing Enthusiast", "Deep Tech Builder", "Startup Innovator"];
+    const roles = [
+        "Software Developer",
+        "Python & Backend Developer",
+        "Applied AI/ML Systems",
+        "Cloud & Web Engineering",
+        "B.E. CSE Undergraduate"
+    ];
     let roleIndex = 0;
     let charIndex = 0;
     let isDeleting = false;

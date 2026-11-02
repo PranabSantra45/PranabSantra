@@ -39,7 +39,10 @@ export function initInteractiveTerminal() {
         switch(primaryCmd) {
             case 'help':
                 appendOutput('Available Diagnostic Commands:', 'system-alert');
-                appendOutput('  <span class="text-muted">about</span>             Print academic background metrics.');
+                appendOutput('  <span class="text-muted">about</span>             Print academic and technical background metrics.');
+                appendOutput('  <span class="text-muted">projects</span>          List primary production and research software projects.');
+                appendOutput('  <span class="text-muted">idguard</span>           Query IDGuard AI screening prototype specs.');
+                appendOutput('  <span class="text-muted">qfund</span>             Inspect Q-FundTrack multi-tenant backend architecture.');
                 appendOutput('  <span class="text-muted">diagnose</span>          Verify structural directory modules status.');
                 appendOutput('  <span class="text-muted">run ml-predict</span>     Simulate EV charging behavior prediction models.');
                 appendOutput('  <span class="text-muted">quantum-telemetry</span> Measure wavefunction values & coherence matrices.');
@@ -55,8 +58,33 @@ export function initInteractiveTerminal() {
                 appendOutput('Status: B.E. Computer Science & Engineering Undergraduate (2024-2028)');
                 appendOutput('Institution: Sathyabama Institute of Science and Technology, Chennai');
                 appendOutput('Academic Rating: CGPA 9.05 / 10');
-                appendOutput('Domain Focus: Machine Learning, Quantum Computing, Telemetry Simulation');
-                appendOutput('Affiliations: Digital Strategy Lead at DHI-e Foundation');
+                appendOutput('Domain Focus: Software Engineering, Python Backend, Applied AI/ML, Cloud Infrastructure');
+                appendOutput('Affiliations: Technical & Digital System Lead at DHI-e Foundation');
+                break;
+
+            case 'projects':
+                appendOutput('SYSTEM REPOSITORIES // FEATURED ARCHITECTURES', 'system-alert');
+                appendOutput('  [01] IDGuard AI: AI Document & Identity Screening Prototype (SIH 2026, PS 26188)');
+                appendOutput('  [02] Q-FundTrack: Django Multi-Org Campaign & Donation Management (AWS Deployed)');
+                appendOutput('  [03] Smart FileFlow: Automated Multi-Threaded File Intelligence');
+                appendOutput('  [04] Smart Live Transport: Real-Time Transit Tracking & Simulation');
+                appendOutput('Type "idguard" or "qfund" for detailed subsystem audits.', 'text-muted');
+                break;
+
+            case 'idguard':
+                appendOutput('SYSTEM AUDIT // IDGUARD AI [ACADEMIC PROTOTYPE]', 'system-alert');
+                appendOutput('Context: Smart India Hackathon 2026 | PS: 26188 | Ministry of Home Affairs / SSB');
+                appendOutput('Pipeline: EasyOCR/PaddleOCR + OpenCV Edge/ELA + DeepFace Verification');
+                appendOutput('Status: Functional Prototype (Academic proof-of-concept, not an official govt system)');
+                appendOutput('Documentation: projects/idguard-ai.html', 'text-muted');
+                break;
+
+            case 'qfund':
+                appendOutput('SYSTEM AUDIT // Q-FUNDTRACK [DONATION PLATFORM]', 'system-alert');
+                appendOutput('Framework: Django 5.x + PostgreSQL/SQLite + Bootstrap 5');
+                appendOutput('Architecture: Multi-Organization Isolation + RBAC (SuperAdmin, OrgAdmin, CampaignMgr)');
+                appendOutput('Infrastructure: AWS EC2 (Ubuntu 24.04, Nginx Reverse Proxy, Gunicorn Daemon)');
+                appendOutput('Documentation: projects/q-fundtrack.html', 'text-muted');
                 break;
 
             case 'diagnose':

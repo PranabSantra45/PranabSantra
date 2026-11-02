@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IDGuard AI: AI-Based Fake Identity &amp; Document Screening System prototype by Pranab Santra for SIH 2026.">
+    <title>IDGuard AI | Project Details // Pranab Santra</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Theme Flash Prevention -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+        })();
+    </script>
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+        .project-detail-body {
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+        }
+        .detail-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: border-color var(--transition-normal);
+        }
+        .detail-card:hover {
+            border-color: var(--accent-success);
+        }
+        .disclaimer-card {
+            background: rgba(16, 185, 129, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 8px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .ascii-diagram-box {
+            background: #020408;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            color: var(--accent-success);
+            font-size: 0.75rem;
+            line-height: 1.4;
+            margin: 1.5rem 0;
+        }
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        @media (max-width: 768px) {
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .module-item {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 1.25rem;
+            border-radius: 6px;
+        }
+        .module-item h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        .module-item p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .meta-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Lab Background Grid Layer -->
+    <div class="grid-backdrop"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar-container">
+        <nav class="navbar" id="main-navbar">
+            <a href="../" class="nav-logo">
+                <span class="logo-accent">Ψ</span> pranab<span class="logo-accent">.santra</span><span class="logo-sub">_lab</span>
+            </a>
+            <div class="nav-actions">
+                <a href="../#projects" class="btn-secondary" style="padding: 0.45rem 1.1rem; font-size: 0.75rem;">&larr; Back to Portfolio</a>
+                <a href="https://github.com/PranabSantra45/IDGuard-AI---SIH" target="_blank" class="btn-primary" style="padding: 0.45rem 1.1rem; font-size: 0.75rem;">GitHub Repo</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="project-detail-body">
+        <div class="section-container">
+            <!-- Header Breadcrumb -->
+            <div style="margin-bottom: 2rem;">
+                <span class="section-subtitle mono">PROJECT_SPEC // SYS_01</span>
+                <h1 style="font-size: 2.5rem; font-weight: 800; margin: 0.5rem 0 1rem 0;">
+                    IDGuard AI: <span class="gradient-text">Fake Identity &amp; Document Screening</span>
+                </h1>
+                <div class="meta-pills">
+                    <span class="specs-pill mono">SMART INDIA HACKATHON 2026</span>
+                    <span class="specs-pill mono">PROBLEM_STATEMENT_ID: 26188</span>
+                    <span class="specs-pill mono">MINISTRY_OF_HOME_AFFAIRS</span>
+                    <span class="specs-pill mono">SASHASTRA_SEEMA_BAL_(SSB)</span>
+                </div>
+            </div>
+
+            <!-- Academic Prototype Disclaimer -->
+            <div class="disclaimer-card">
+                <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                    <span style="color: var(--accent-success); font-weight: 700;" class="mono">[PROTOTYPE_NOTICE]</span>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.5;">
+                        <strong>Academic Prototype Notice:</strong> IDGuard AI was conceptualized and developed as a competitive hackathon research prototype for Smart India Hackathon (SIH 2026), Problem Statement ID 26188 under the Ministry of Home Affairs, Government of India. This application is an educational proof-of-concept designed to explore computer vision and OCR validation algorithms; it does not represent an officially deployed government system or an endorsed production identity verification service.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 1. Overview & Problem Statement -->
+            <div class="detail-card">
+                <h3 class="mono" style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-success);">// 01_OVERVIEW &amp; PROBLEM_STATEMENT</h3>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.6;">
+                    Physical identification documents—such as passports, national identity cards, and travel permits—are primary targets for fraudulent duplication, digital tampering, and unauthorized impersonation. Security personnel and border inspection officers face severe throughput constraints when manually verifying thousands of credentials daily, creating operational bottlenecks and exposing checkpoints to human oversight.
+                </p>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">
+                    <strong>Objective:</strong> Create an automated, explainable screening pipeline capable of ingesting identity document images, running multi-signal verification (OCR, MRZ checksums, image tampering indicators, and facial biometrics), and producing an auditable diagnostic report with quantitative risk scoring.
+                </p>
+            </div>
+
+            <!-- 2. Architecture & Pipeline Diagram -->
+            <div class="detail-card">
+                <h3 class="mono" style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-success);">// 02_SYSTEM_ARCHITECTURE</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
+                    The processing pipeline operates as a staged verification filter where each stage contributes an independent confidence score:
+                </p>
+                <div class="ascii-diagram-box mono">
++-----------------------------------------------------------------------------------+
+|                            IDGUARD AI VERIFICATION PIPELINE                       |
++-----------------------------------------------------------------------------------+
+   [Document Image]                                             [Live Capture Selfie]
+          │                                                               │
+          ▼                                                               │
+   [Image Ingestion &amp; Quality Check]                                      │
+          │                                                               │
+          ├──► [EasyOCR Extraction] ──► [Field Parsing &amp; Format Syntax]   │
+          │                                        │                      │
+          ├──► [MRZ Region Cropping] ──► [ICAO 9303 Checksum Validation]  │
+          │                                        │                      │
+          ├──► [Tamper Analysis] ──► [Edge Discontinuity &amp; Font Analysis] │
+          │                                        │                      │
+          └──► [Portrait Extraction] ──► [DeepFace 512-d Embedding] ◄─────┘
+                                                   │
+                                                   ▼
+                                  +---------------------------------+
+                                  |  EXPLAINABLE RISK SCORING MODEL |
+                                  +---------------------------------+
+                                                   │
+                                                   ├── MRZ Status: Valid (1.0)
+                                                   ├── Tamper Index: Low (0.08)
+                                                   ├── Face Distance: Match (0.94)
+                                                   ▼
+                                  [AUDIT LOG &amp; OPERATOR DASHBOARD]
+                </div>
+            </div>
+
+            <!-- 3. Key Features & Implemented Modules -->
+            <div class="detail-card">
+                <h3 class="mono" style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-success);">// 03_IMPLEMENTED_MODULES</h3>
+                <div class="module-grid">
+                    <div class="module-item">
+                        <span class="specs-pill mono" style="margin-bottom: 0.5rem; display: inline-block;">MODULE_01</span>
+                        <h4>OCR Extraction &amp; MRZ Parsing</h4>
+                        <p>Extracts printed alphanumeric text fields using EasyOCR and implements standard ICAO Doc 9303 checksum algorithms to validate Machine Readable Zones (MRZ) on passports and national IDs.</p>
+                    </div>
+                    <div class="module-item">
+                        <span class="specs-pill mono" style="margin-bottom: 0.5rem; display: inline-block;">MODULE_02</span>
+                        <h4>Document Validation &amp; Consistency</h4>
+                        <p>Cross-validates visual inspection zone (VIZ) text with parsed MRZ parameters (document number, date of birth, expiration date, nationality) to detect field substitution inconsistencies.</p>
+                    </div>
+                    <div class="module-item">
+                        <span class="specs-pill mono" style="margin-bottom: 0.5rem; display: inline-block;">MODULE_03</span>
+                        <h4>Digital Tampering Indicators</h4>
+                        <p>Analyzes image gradient anomalies, boundary discontinuities, and font misalignment indicators using OpenCV edge filters to flag potential cut-and-paste modifications.</p>
+                    </div>
+                    <div class="module-item">
+                        <span class="specs-pill mono" style="margin-bottom: 0.5rem; display: inline-block;">MODULE_04</span>
+                        <h4>Face Detection &amp; Biometric Comparison</h4>
+                        <p>Isolates the document portrait photograph and executes facial feature comparison against a reference selfie image utilizing DeepFace facial embedding cosine distance matching.</p>
+                    </div>
+                    <div class="module-item">
+                        <span class="specs-pill mono" style="margin-bottom: 0.5rem; display: inline-block;">MODULE_05</span>
+                        <h4>Explainable Risk Scoring Engine</h4>
+                        <p>Aggregates individual signal vectors into a transparent composite risk metric, providing operators with actionable diagnostic indicators rather than an opaque pass/fail judgment.</p>
+                    </div>
+                    <div class="module-item">
+                        <span class="specs-pill mono" style="margin-bottom: 0.5rem; display: inline-block;">MODULE_06</span>
+                        <h4>Synthetic Reference Data &amp; Audit Logs</h4>
+                        <p>Incorporates synthetic document templates to evaluate pipeline edge cases without handling restricted personal information, while maintaining structured session audit records.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Technology Stack & Contributions -->
+            <div class="detail-card">
+                <h3 class="mono" style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-success);">// 04_TECH_STACK &amp; CONTRIBUTIONS</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
+                    <span class="specs-pill mono">Python 3.10+</span>
+                    <span class="specs-pill mono">Streamlit</span>
+                    <span class="specs-pill mono">OpenCV (cv2)</span>
+                    <span class="specs-pill mono">EasyOCR</span>
+                    <span class="specs-pill mono">DeepFace</span>
+                    <span class="specs-pill mono">NumPy</span>
+                    <span class="specs-pill mono">Pandas</span>
+                </div>
+                <h4 style="font-size: 1rem; margin-bottom: 0.75rem;">My Contributions:</h4>
+                <ul style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; padding-left: 1.25rem;">
+                    <li>Constructed the core Python document ingestion and image preprocessing pipeline.</li>
+                    <li>Integrated EasyOCR model checkpoints and implemented mathematical checksum routines for MRZ lines.</li>
+                    <li>Designed and implemented the interactive Streamlit verification dashboard.</li>
+                    <li>Built the modular composite scoring heuristic to ensure explainable decision breakdowns.</li>
+                </ul>
+            </div>
+
+            <!-- 5. Status & Limitations -->
+            <div class="detail-card">
+                <h3 class="mono" style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-success);">// 05_STATUS_&amp;_LIMITATIONS</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin-bottom: 0.75rem;">
+                    <strong>Current Status:</strong> Completed functional prototype repository. Successfully tested across benchmark synthetic ID formats and sample test images in local development.
+                </p>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+                    <strong>Known Limitations:</strong> High dependency on camera capture illumination and resolution; physical hologram and UV ink verification are outside the scope of optical camera input; requires controlled image angle alignment for optimal OCR accuracy.
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 3rem;">
+                <a href="https://github.com/PranabSantra45/IDGuard-AI---SIH" target="_blank" class="btn-primary">
+                    <span>View Repository on GitHub</span>
+                </a>
+                <a href="../#projects" class="btn-secondary">
+                    <span>&larr; Return to Portfolio</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-logo mono">
+                <span class="logo-accent">Ψ</span> pranab<span class="logo-accent">.santra</span>
+            </div>
+            <p class="mono">COPYRIGHT_2026 // IDGUARD_AI // SIH_PS_26188</p>
+        </div>
+    </footer>
+</body>
+</html>
