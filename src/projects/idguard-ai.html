@@ -22,8 +22,19 @@
     <link rel="stylesheet" href="../css/main.css">
     <style>
         .project-detail-body {
-            padding-top: 6rem;
-            padding-bottom: 6rem;
+            position: relative;
+            z-index: 1;
+            padding: 6.5rem 2rem 5rem 2rem;
+        }
+        .project-nav-btn {
+            padding: 0.45rem 1.1rem;
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+        .project-detail-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0.5rem 0 1rem 0;
         }
         .detail-card {
             background: var(--card-bg);
@@ -32,9 +43,17 @@
             padding: 2rem;
             margin-bottom: 2rem;
             transition: border-color var(--transition-normal);
+            min-width: 0;
         }
         .detail-card:hover {
             border-color: var(--accent-success);
+        }
+        .detail-heading {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--accent-success);
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
         .disclaimer-card {
             background: rgba(16, 185, 129, 0.05);
@@ -43,12 +62,20 @@
             padding: 1.25rem 1.5rem;
             margin-bottom: 2.5rem;
         }
+        .disclaimer-inner {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
         .ascii-diagram-box {
             background: #020408;
             border: 1px solid var(--border-color);
             border-radius: 6px;
             padding: 1.5rem;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            max-width: 100%;
+            white-space: pre;
             color: var(--accent-success);
             font-size: 0.75rem;
             line-height: 1.4;
@@ -60,16 +87,12 @@
             gap: 1.5rem;
             margin-top: 1.5rem;
         }
-        @media (max-width: 768px) {
-            .module-grid {
-                grid-template-columns: 1fr;
-            }
-        }
         .module-item {
             background: var(--bg-primary);
             border: 1px solid var(--border-color);
             padding: 1.25rem;
             border-radius: 6px;
+            min-width: 0;
         }
         .module-item h4 {
             font-size: 0.95rem;
@@ -87,6 +110,67 @@
             gap: 0.5rem;
             margin-bottom: 1.5rem;
         }
+        .project-detail-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+        @media (max-width: 768px) {
+            .project-detail-body {
+                padding: 5.5rem 1.25rem 4rem 1.25rem;
+            }
+            .project-detail-title {
+                font-size: 1.85rem;
+            }
+            .detail-card {
+                padding: 1.25rem;
+                margin-bottom: 1.5rem;
+            }
+            .detail-heading {
+                font-size: 1.08rem;
+            }
+            .module-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .ascii-diagram-box {
+                padding: 1rem;
+                font-size: 0.65rem;
+            }
+        }
+        @media (max-width: 640px) {
+            .hide-sm {
+                display: none;
+            }
+            .project-nav-btn {
+                padding: 0.4rem 0.7rem;
+                font-size: 0.68rem;
+            }
+            .disclaimer-inner {
+                flex-direction: column;
+                gap: 0.45rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .project-detail-body {
+                padding: 5rem 1rem 3rem 1rem;
+            }
+            .project-detail-title {
+                font-size: 1.5rem;
+            }
+            .detail-card {
+                padding: 1rem;
+            }
+            .disclaimer-card {
+                padding: 1rem;
+            }
+            .project-detail-actions .btn-primary,
+            .project-detail-actions .btn-secondary {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
@@ -100,8 +184,8 @@
                 <span class="logo-accent">Ψ</span> pranab<span class="logo-accent">.santra</span><span class="logo-sub">_lab</span>
             </a>
             <div class="nav-actions">
-                <a href="../#projects" class="btn-secondary" style="padding: 0.45rem 1.1rem; font-size: 0.75rem;">&larr; Back to Portfolio</a>
-                <a href="https://github.com/PranabSantra45/IDGuard-AI---SIH" target="_blank" class="btn-primary" style="padding: 0.45rem 1.1rem; font-size: 0.75rem;">GitHub Repo</a>
+                <a href="../#projects" class="btn-secondary project-nav-btn">&larr; Back<span class="hide-sm"> to Portfolio</span></a>
+                <a href="https://github.com/PranabSantra45/IDGuard-AI---SIH" target="_blank" class="btn-primary project-nav-btn">GitHub<span class="hide-sm"> Repo</span></a>
             </div>
         </nav>
     </header>
@@ -111,7 +195,7 @@
             <!-- Header Breadcrumb -->
             <div style="margin-bottom: 2rem;">
                 <span class="section-subtitle mono">PROJECT_SPEC // SYS_01</span>
-                <h1 style="font-size: 2.5rem; font-weight: 800; margin: 0.5rem 0 1rem 0;">
+                <h1 class="project-detail-title">
                     IDGuard AI: <span class="gradient-text">Fake Identity &amp; Document Screening</span>
                 </h1>
                 <div class="meta-pills">
@@ -124,8 +208,8 @@
 
             <!-- Academic Prototype Disclaimer -->
             <div class="disclaimer-card">
-                <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
-                    <span style="color: var(--accent-success); font-weight: 700;" class="mono">[PROTOTYPE_NOTICE]</span>
+                <div class="disclaimer-inner">
+                    <span style="color: var(--accent-success); font-weight: 700; flex-shrink: 0;" class="mono">[PROTOTYPE_NOTICE]</span>
                     <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.5;">
                         <strong>Academic Prototype Notice:</strong> IDGuard AI was conceptualized and developed as a competitive hackathon research prototype for Smart India Hackathon (SIH 2026), Problem Statement ID 26188 under the Ministry of Home Affairs, Government of India. This application is an educational proof-of-concept designed to explore computer vision and OCR validation algorithms; it does not represent an officially deployed government system or an endorsed production identity verification service.
                     </p>
@@ -134,7 +218,7 @@
 
             <!-- 1. Overview & Problem Statement -->
             <div class="detail-card">
-                <h3 class="mono" style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-success);">// 01_OVERVIEW &amp; PROBLEM_STATEMENT</h3>
+                <h3 class="mono detail-heading">// 01_OVERVIEW &amp; PROBLEM_STATEMENT</h3>
                 <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.6;">
                     Physical identification documents—such as passports, national identity cards, and travel permits—are primary targets for fraudulent duplication, digital tampering, and unauthorized impersonation. Security personnel and border inspection officers face severe throughput constraints when manually verifying thousands of credentials daily, creating operational bottlenecks and exposing checkpoints to human oversight.
                 </p>
@@ -145,7 +229,7 @@
 
             <!-- 2. Architecture & Pipeline Diagram -->
             <div class="detail-card">
-                <h3 class="mono" style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-success);">// 02_SYSTEM_ARCHITECTURE</h3>
+                <h3 class="mono detail-heading">// 02_SYSTEM_ARCHITECTURE</h3>
                 <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
                     The processing pipeline operates as a staged verification filter where each stage contributes an independent confidence score:
                 </p>
@@ -181,7 +265,7 @@
 
             <!-- 3. Key Features & Implemented Modules -->
             <div class="detail-card">
-                <h3 class="mono" style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-success);">// 03_IMPLEMENTED_MODULES</h3>
+                <h3 class="mono detail-heading">// 03_IMPLEMENTED_MODULES</h3>
                 <div class="module-grid">
                     <div class="module-item">
                         <span class="specs-pill mono" style="margin-bottom: 0.5rem; display: inline-block;">MODULE_01</span>
@@ -218,7 +302,7 @@
 
             <!-- 4. Technology Stack & Contributions -->
             <div class="detail-card">
-                <h3 class="mono" style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-success);">// 04_TECH_STACK &amp; CONTRIBUTIONS</h3>
+                <h3 class="mono detail-heading">// 04_TECH_STACK &amp; CONTRIBUTIONS</h3>
                 <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
                     <span class="specs-pill mono">Python 3.10+</span>
                     <span class="specs-pill mono">Streamlit</span>
@@ -239,7 +323,7 @@
 
             <!-- 5. Status & Limitations -->
             <div class="detail-card">
-                <h3 class="mono" style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-success);">// 05_STATUS_&amp;_LIMITATIONS</h3>
+                <h3 class="mono detail-heading">// 05_STATUS_&amp;_LIMITATIONS</h3>
                 <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin-bottom: 0.75rem;">
                     <strong>Current Status:</strong> Completed functional prototype repository. Successfully tested across benchmark synthetic ID formats and sample test images in local development.
                 </p>
@@ -249,7 +333,7 @@
             </div>
 
             <!-- Action Buttons -->
-            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 3rem;">
+            <div class="project-detail-actions">
                 <a href="https://github.com/PranabSantra45/IDGuard-AI---SIH" target="_blank" class="btn-primary">
                     <span>View Repository on GitHub</span>
                 </a>

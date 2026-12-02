@@ -82,6 +82,7 @@
 }
 
 .hero-content {
+    width: 100%;
     max-width: 900px;
     margin-top: 4rem; /* Push down to clear fixed navbar and create professional space */
 }
@@ -89,7 +90,9 @@
 .sys-status {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
+    max-width: 100%;
     border: 1px solid var(--border-color);
     padding: 0.35rem 0.85rem;
     border-radius: 20px;
@@ -101,6 +104,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
+    flex-shrink: 0;
 }
 
 .status-dot.green {
@@ -248,13 +252,52 @@
     height: 6px;
     border-radius: 50%;
     background: var(--border-hover);
+    flex-shrink: 0;
 }
 
 .panel-title {
     margin-left: 0.5rem;
     font-size: 0.675rem;
     color: var(--text-muted);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
+
+.about-text-column h3 {
+    font-size: 1.35rem;
+    margin-bottom: 1rem;
+}
+
+.about-bio {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+}
+
+.bio-bullet {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.bullet-icon {
+    color: var(--accent-success);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.bullet-text {
+    min-width: 0;
+}
+
+.mt-2 { margin-top: 0.65rem; }
+.mt-3 { margin-top: 1rem; }
+.mt-4 { margin-top: 1.5rem; }
 
 .tab-headers {
     display: flex;
@@ -379,6 +422,7 @@
    ========================================================================== */
 .portfolio-filters {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 0.5rem;
     margin-bottom: 3rem;
@@ -426,8 +470,10 @@
     padding: 1.25rem 1.5rem 0.75rem 1.5rem;
     border-bottom: 1px solid var(--border-color);
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 0.5rem;
 }
 
 .project-index {
@@ -500,7 +546,8 @@
 
 .project-links {
     display: flex;
-    gap: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
     border-top: 1px solid var(--border-color);
     padding-top: 1rem;
 }
@@ -572,11 +619,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 0.5rem;
 }
 
 .terminal-controls {
     display: flex;
     gap: 0.35rem;
+    flex-shrink: 0;
 }
 
 .term-dot {
@@ -592,12 +641,17 @@
 .terminal-title {
     font-size: 0.675rem;
     color: var(--text-muted);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .terminal-body {
     padding: 1.25rem;
     flex-grow: 1;
     overflow-y: auto;
+    overflow-x: auto;
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
@@ -630,6 +684,8 @@
     font-size: 0.775rem;
     color: var(--text-primary);
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .output-line.system-alert {
@@ -646,12 +702,14 @@
     gap: 0.5rem;
     margin-top: auto;
     padding-top: 1rem;
+    min-width: 0;
 }
 
 .terminal-prompt {
     color: var(--accent-success);
     font-weight: 700;
     font-size: 0.8rem;
+    flex-shrink: 0;
 }
 
 #terminal-input {
@@ -662,6 +720,8 @@
     font-family: var(--font-mono);
     font-size: 0.775rem;
     flex-grow: 1;
+    min-width: 0;
+    width: 100%;
 }
 
 /* ==========================================================================
@@ -792,7 +852,7 @@
 .community-card h3, .achieve-card h3 {
     font-size: 1.05rem;
     margin-bottom: 0.5rem;
-    padding-right: 2.5rem;
+    padding-right: 3.75rem;
 }
 
 .community-card p, .achieve-card p {
@@ -865,6 +925,7 @@
 .icon-circle {
     width: 40px;
     height: 40px;
+    flex-shrink: 0;
     border-radius: 8px;
     background: var(--card-bg);
     border: 1px solid var(--border-color);
@@ -872,6 +933,11 @@
     align-items: center;
     justify-content: center;
     color: var(--accent-success);
+}
+
+.method-details {
+    min-width: 0;
+    flex: 1;
 }
 
 .method-details h4 {
@@ -882,6 +948,8 @@
 .method-details a, .method-details p {
     font-weight: 500;
     font-size: 0.95rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .method-details a:hover {
@@ -890,6 +958,7 @@
 
 .socials-container {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.75rem;
 }
 
@@ -1049,37 +1118,54 @@
 .main-footer p {
     font-size: 0.75rem;
     color: var(--text-muted);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 /* ==========================================================================
    11. MOBILE RESPONSIVE OVERRIDES
    ========================================================================== */
-@media (max-width: 768px) {
-    /* Navbar override: hide Collaborate button to prevent logo overlap */
+@media (max-width: 960px) {
     .nav-actions .nav-cta {
         display: none !important;
     }
+}
 
+@media (max-width: 768px) {
     /* Hero section responsive sizes and margins */
     .hero-section {
-        padding-top: 6.5rem !important;
+        padding: 6.5rem 1.25rem 3.5rem 1.25rem !important;
         min-height: auto !important;
-        padding-bottom: 4rem !important;
     }
 
     .hero-content {
         margin-top: 1rem !important;
     }
 
+    .sys-status {
+        flex-wrap: wrap;
+        border-radius: 8px;
+        padding: 0.4rem 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .sys-status .status-text {
+        font-size: 0.68rem !important;
+        text-align: center;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
     .hero-title {
-        font-size: 2rem !important;
+        font-size: 1.9rem !important;
         line-height: 1.25 !important;
         margin-bottom: 1rem !important;
     }
 
     .hero-dynamic-title {
-        font-size: 1.25rem !important;
-        margin-bottom: 1.5rem !important;
+        font-size: 1.15rem !important;
+        margin-bottom: 1.25rem !important;
     }
 
     .hero-description {
@@ -1101,6 +1187,14 @@
         padding: 0.65rem 1.5rem;
     }
 
+    .scroll-down {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        transform: none;
+        margin-top: 2.25rem;
+    }
+
     /* About panel grids & columns */
     .metrics-grid {
         grid-template-columns: 1fr !important;
@@ -1112,11 +1206,38 @@
         padding: 1rem !important;
     }
 
+    /* Skills 2x2 responsive tab grid on mobile */
+    .tab-headers {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        border-bottom: none;
+    }
+
     .tab-btn {
-        flex: 1;
+        width: 100%;
         text-align: center;
-        padding: 0.75rem 0.5rem !important;
-        font-size: 0.675rem !important;
+        padding: 0.75rem 0.45rem !important;
+        font-size: 0.65rem !important;
+        border-right: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .tab-btn:nth-child(even) {
+        border-right: none;
+    }
+
+    .tab-contents {
+        padding: 1.25rem;
+    }
+
+    /* Portfolio filters */
+    .portfolio-filters {
+        margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+        font-size: 0.68rem;
+        padding: 0.4rem 0.75rem;
     }
 
     /* Timeline responsive adjustments */
@@ -1129,12 +1250,74 @@
     .timeline-meta {
         text-align: left !important;
         flex-direction: row !important;
-        gap: 1rem !important;
+        flex-wrap: wrap !important;
+        row-gap: 0.25rem !important;
+        column-gap: 0.85rem !important;
         align-items: center !important;
         padding-top: 0 !important;
     }
 
     .timeline-marker {
         display: none !important;
+    }
+
+    /* Terminal & Contact inputs: prevent iOS zoom on focus */
+    #terminal-input,
+    .form-input,
+    .form-textarea {
+        font-size: 16px;
+    }
+
+    .contact-info-column h3 {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        padding: 5.75rem 1rem 3rem 1rem !important;
+    }
+
+    .hero-title {
+        font-size: 1.65rem !important;
+    }
+
+    .hero-dynamic-title {
+        font-size: 1.02rem !important;
+    }
+
+    .tab-btn {
+        font-size: 0.6rem !important;
+        padding: 0.7rem 0.35rem !important;
+        letter-spacing: 0.02em;
+    }
+
+    .tab-contents,
+    .project-info,
+    .timeline-content,
+    .community-card,
+    .achieve-card,
+    .exploration-item {
+        padding: 1.15rem;
+    }
+
+    .project-header {
+        padding: 1rem 1.15rem 0.7rem 1.15rem;
+    }
+
+    .explorations-terminal {
+        height: 300px;
+    }
+
+    .terminal-body {
+        padding: 0.9rem;
+    }
+
+    .form-submit-btn {
+        width: 100%;
+    }
+
+    .main-footer {
+        padding: 2rem 1rem;
     }
 }

@@ -22,8 +22,19 @@
     <link rel="stylesheet" href="../css/main.css">
     <style>
         .project-detail-body {
-            padding-top: 6rem;
-            padding-bottom: 6rem;
+            position: relative;
+            z-index: 1;
+            padding: 6.5rem 2rem 5rem 2rem;
+        }
+        .project-nav-btn {
+            padding: 0.45rem 1.1rem;
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+        .project-detail-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0.5rem 0 1rem 0;
         }
         .detail-card {
             background: var(--card-bg);
@@ -32,9 +43,17 @@
             padding: 2rem;
             margin-bottom: 2rem;
             transition: border-color var(--transition-normal);
+            min-width: 0;
         }
         .detail-card:hover {
             border-color: var(--accent-success);
+        }
+        .detail-heading {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--accent-success);
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
         .ascii-diagram-box {
             background: #020408;
@@ -42,6 +61,9 @@
             border-radius: 6px;
             padding: 1.5rem;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            max-width: 100%;
+            white-space: pre;
             color: var(--accent-success);
             font-size: 0.75rem;
             line-height: 1.4;
@@ -53,16 +75,12 @@
             gap: 1.5rem;
             margin-top: 1.5rem;
         }
-        @media (max-width: 768px) {
-            .module-grid {
-                grid-template-columns: 1fr;
-            }
-        }
         .module-item {
             background: var(--bg-primary);
             border: 1px solid var(--border-color);
             padding: 1.25rem;
             border-radius: 6px;
+            min-width: 0;
         }
         .module-item h4 {
             font-size: 0.95rem;
@@ -80,6 +98,14 @@
             gap: 0.5rem;
             margin-bottom: 1.5rem;
         }
+        .infra-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
         .status-badge-deployed {
             color: var(--accent-success);
             border: 1px solid rgba(16, 185, 129, 0.3);
@@ -96,6 +122,60 @@
             border-radius: 4px;
             font-size: 0.7rem;
         }
+        .project-detail-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+        @media (max-width: 768px) {
+            .project-detail-body {
+                padding: 5.5rem 1.25rem 4rem 1.25rem;
+            }
+            .project-detail-title {
+                font-size: 1.85rem;
+            }
+            .detail-card {
+                padding: 1.25rem;
+                margin-bottom: 1.5rem;
+            }
+            .detail-heading {
+                font-size: 1.08rem;
+            }
+            .module-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .ascii-diagram-box {
+                padding: 1rem;
+                font-size: 0.65rem;
+            }
+        }
+        @media (max-width: 640px) {
+            .hide-sm {
+                display: none;
+            }
+            .project-nav-btn {
+                padding: 0.4rem 0.7rem;
+                font-size: 0.68rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .project-detail-body {
+                padding: 5rem 1rem 3rem 1rem;
+            }
+            .project-detail-title {
+                font-size: 1.5rem;
+            }
+            .detail-card {
+                padding: 1rem;
+            }
+            .project-detail-actions .btn-primary,
+            .project-detail-actions .btn-secondary {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
@@ -109,8 +189,8 @@
                 <span class="logo-accent">Ψ</span> pranab<span class="logo-accent">.santra</span><span class="logo-sub">_lab</span>
             </a>
             <div class="nav-actions">
-                <a href="../#projects" class="btn-secondary" style="padding: 0.45rem 1.1rem; font-size: 0.75rem;">&larr; Back to Portfolio</a>
-                <a href="https://github.com/PranabSantra45/Q-FundTrack" target="_blank" class="btn-primary" style="padding: 0.45rem 1.1rem; font-size: 0.75rem;">GitHub Repo</a>
+                <a href="../#projects" class="btn-secondary project-nav-btn">&larr; Back<span class="hide-sm"> to Portfolio</span></a>
+                <a href="https://github.com/PranabSantra45/Q-FundTrack" target="_blank" class="btn-primary project-nav-btn">GitHub<span class="hide-sm"> Repo</span></a>
             </div>
         </nav>
     </header>
@@ -120,7 +200,7 @@
             <!-- Header Breadcrumb -->
             <div style="margin-bottom: 2rem;">
                 <span class="section-subtitle mono">PROJECT_SPEC // SYS_02</span>
-                <h1 style="font-size: 2.5rem; font-weight: 800; margin: 0.5rem 0 1rem 0;">
+                <h1 class="project-detail-title">
                     Q-FundTrack: <span class="gradient-text">Donation &amp; Campaign Management System</span>
                 </h1>
                 <div class="meta-pills">
@@ -133,7 +213,7 @@
 
             <!-- 1. Overview & Problem Statement -->
             <div class="detail-card">
-                <h3 class="mono" style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-success);">// 01_OVERVIEW &amp; PROBLEM_STATEMENT</h3>
+                <h3 class="mono detail-heading">// 01_OVERVIEW &amp; PROBLEM_STATEMENT</h3>
                 <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.6;">
                     Non-profit organizations, educational initiatives, and community trusts frequently struggle with fragmented spreadsheets and disjointed payment logs when managing public fundraising drives. Traditional single-tenant CRM platforms are either prohibitively expensive or lack strict multi-organization tenant isolation, making it difficult for umbrella foundations to provide clean, isolated dashboards to their affiliated chapters.
                 </p>
@@ -144,7 +224,7 @@
 
             <!-- 2. System Architecture & Cloud Topology -->
             <div class="detail-card">
-                <h3 class="mono" style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-success);">// 02_SYSTEM_ARCHITECTURE &amp; CLOUD_TOPOLOGY</h3>
+                <h3 class="mono detail-heading">// 02_SYSTEM_ARCHITECTURE &amp; CLOUD_TOPOLOGY</h3>
                 <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
                     The platform architecture isolates tenant data at the query and middleware layers while routing web traffic through standard Linux server processes:
                 </p>
@@ -182,7 +262,7 @@
 
             <!-- 3. Key Implemented Features -->
             <div class="detail-card">
-                <h3 class="mono" style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-success);">// 03_KEY_FEATURES_&amp;_MODULES</h3>
+                <h3 class="mono detail-heading">// 03_KEY_FEATURES_&amp;_MODULES</h3>
                 <div class="module-grid">
                     <div class="module-item">
                         <span class="specs-pill mono" style="margin-bottom: 0.5rem; display: inline-block;">FEATURE_01</span>
@@ -219,13 +299,13 @@
 
             <!-- 4. Deployment Topology: Deployed vs Planned -->
             <div class="detail-card">
-                <h3 class="mono" style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-success);">// 04_DEPLOYMENT_INFRASTRUCTURE (VERIFIED VS PLANNED)</h3>
+                <h3 class="mono detail-heading">// 04_DEPLOYMENT_INFRASTRUCTURE (VERIFIED VS PLANNED)</h3>
                 <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.25rem;">
                     To maintain strict technical accuracy, the infrastructure components are partitioned into implemented deployment vs planned architecture:
                 </p>
                 <div style="display: flex; flex-direction: column; gap: 1rem;">
                     <div style="background: var(--bg-primary); border: 1px solid var(--border-color); padding: 1.25rem; border-radius: 6px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <div class="infra-header">
                             <h4 style="margin: 0; font-size: 0.95rem;">AWS EC2 Linux Server Stack</h4>
                             <span class="status-badge-deployed mono">DEPLOYED // VERIFIED</span>
                         </div>
@@ -234,7 +314,7 @@
                         </p>
                     </div>
                     <div style="background: var(--bg-primary); border: 1px solid var(--border-color); padding: 1.25rem; border-radius: 6px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <div class="infra-header">
                             <h4 style="margin: 0; font-size: 0.95rem;">Relational Database Service (AWS RDS PostgreSQL)</h4>
                             <span class="status-badge-planned mono">PLANNED // ARCHITECTURE</span>
                         </div>
@@ -243,7 +323,7 @@
                         </p>
                     </div>
                     <div style="background: var(--bg-primary); border: 1px solid var(--border-color); padding: 1.25rem; border-radius: 6px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <div class="infra-header">
                             <h4 style="margin: 0; font-size: 0.95rem;">Cloud Storage (AWS S3) &amp; Notifications (AWS SNS/SES)</h4>
                             <span class="status-badge-planned mono">PLANNED // ARCHITECTURE</span>
                         </div>
@@ -256,7 +336,7 @@
 
             <!-- 5. Technology Stack & Contributions -->
             <div class="detail-card">
-                <h3 class="mono" style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-success);">// 05_TECH_STACK &amp; CONTRIBUTIONS</h3>
+                <h3 class="mono detail-heading">// 05_TECH_STACK &amp; CONTRIBUTIONS</h3>
                 <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
                     <span class="specs-pill mono">Python 3.10+</span>
                     <span class="specs-pill mono">Django 5.x</span>
@@ -277,7 +357,7 @@
             </div>
 
             <!-- Action Buttons -->
-            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 3rem;">
+            <div class="project-detail-actions">
                 <a href="https://github.com/PranabSantra45/Q-FundTrack" target="_blank" class="btn-primary">
                     <span>View Repository on GitHub</span>
                 </a>
